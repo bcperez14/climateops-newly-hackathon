@@ -119,12 +119,17 @@ type Scored = ReturnType<typeof scoreFacility>
 function compare(a: Scored, b: Scored): number {
   if (a.no_one_on_site !== b.no_one_on_site) return a.no_one_on_site ? 1 : -1
   if (b.score !== a.score) return b.score - a.score
+  // Ties: real buildings before demo ones, then the higher people-per-staff ratio.
+  const realA = isReal(a) ? 0 : 1
+  const realB = isReal(b) ? 0 : 1
+  if (realA !== realB) return realA - realB
   const ra = a.people_per_staff ?? Number.POSITIVE_INFINITY
   const rb = b.people_per_staff ?? Number.POSITIVE_INFINITY
-  if (rb !== ra) return rb - ra
-  const realA = a.record_type === 'REAL' ? 0 : 1
-  const realB = b.record_type === 'REAL' ? 0 : 1
-  return realA - realB
+  return rb - ra
+}
+
+function isReal(p: Scored): boolean {
+  return p.record_type === 'REAL' && !p.facility_id.startsWith('NYC-Demo')
 }
 
 // GET /priorities?sample=1 ranks against the sample Heat Advisory; otherwise against the live NWS heat alert.

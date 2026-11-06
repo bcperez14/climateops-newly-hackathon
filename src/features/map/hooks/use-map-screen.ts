@@ -1,7 +1,8 @@
 import { useState } from 'react';
 
 import { useFacilitiesStore } from '@/features/facilities/store/facilities-store';
-import { acWorking, heatRisk, isDemo } from '@/features/facilities/utils/facility-derive';
+import { acWorking, isDemo, sortFacilities } from '@/features/facilities/utils/facility-derive';
+import { useHeatScores } from '@/features/priorities/hooks/use-heat-scores';
 
 export type RecordScope = 'all' | 'real' | 'demo';
 const SCOPE_LABEL: Record<RecordScope, string> = { all: 'All buildings', real: 'Real only', demo: 'Demo only' };
@@ -16,10 +17,14 @@ export function useMapScreen() {
   const [selectedID, setSelectedID] = useState<string | null>(null);
   const [zoomIndex, setZoomIndex] = useState(0);
 
-  const visible = facilities
-    .filter((f) => (acOnly ? acWorking(f) : true))
-    .filter((f) => (scope === 'all' ? true : scope === 'demo' ? isDemo(f) : !isDemo(f)))
-    .sort((a, b) => heatRisk(b) - heatRisk(a));
+  const { scoreFor } = useHeatScores();
+  const visible = sortFacilities(
+    facilities
+      .filter((f) => (acOnly ? acWorking(f) : true))
+      .filter((f) => (scope === 'all' ? true : scope === 'demo' ? isDemo(f) : !isDemo(f))),
+    'risk',
+    (id) => scoreFor(id)?.rank ?? null,
+  );
   const selected = visible.find((f) => f.facility_id === selectedID) ?? null;
 
   return {

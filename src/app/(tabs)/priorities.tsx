@@ -13,10 +13,18 @@ import { usePriorities } from '@/features/priorities/hooks/use-priorities';
 import { enterStaggered, reflow } from '@/lib/motion';
 
 export default function PrioritiesScreen() {
-  const { result, loading, error, refresh, expanded, toggle } = usePriorities();
+  const p = usePriorities();
+  const { result, loading, error, refresh, expanded, toggle } = p;
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="px-4 pt-safe-offset-2 pb-safe-offset-22 gap-4">
+    <ScrollView
+      ref={p.scrollRef}
+      onScroll={p.onScroll}
+      scrollEventThrottle={16}
+      onLayout={p.onViewportLayout}
+      className="flex-1 bg-background"
+      contentContainerClassName="px-4 pt-safe-offset-2 pb-safe-offset-22 gap-4"
+    >
       <OpsHeader />
       <View className="flex-row items-end justify-between gap-3">
         <View className="flex-1 gap-0.5">
@@ -65,9 +73,9 @@ export default function PrioritiesScreen() {
       ) : null}
 
       {result?.active ? (
-        <View className="gap-3">
+        <View className="gap-3" onLayout={p.onListLayout}>
           {result.priorities.map((item, i) => (
-            <Animated.View key={item.facility_id} entering={enterStaggered(i)} layout={reflow}>
+            <Animated.View key={item.facility_id} entering={enterStaggered(i)} layout={reflow} onLayout={p.onRowLayout(item.facility_id)}>
               <PriorityRow item={item} open={expanded === item.facility_id} onToggle={() => toggle(item.facility_id)} />
             </Animated.View>
           ))}

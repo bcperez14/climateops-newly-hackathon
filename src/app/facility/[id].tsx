@@ -23,12 +23,11 @@ import {
   facilityPhoto,
   formatTime,
   formatUpdated,
-  heatRisk,
   isDemo,
-  riskColor,
-  riskLevel,
-  riskParts,
 } from '@/features/facilities/utils/facility-derive';
+import { FactorBreakdown } from '@/features/priorities/components/factor-breakdown';
+import { useHeatScores } from '@/features/priorities/hooks/use-heat-scores';
+import { hasScore, scoreColor, scoreLabel, scoreLevel } from '@/features/priorities/utils/score-display';
 import { durations, easings, fadeIn } from '@/lib/motion';
 
 const stamp = FadeInDown.duration(durations.gentle).easing(easings.enter);
@@ -37,6 +36,8 @@ export default function FacilityDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const d = useFacilityDetail(id);
   const f = d.facility;
+  const scores = useHeatScores();
+  const priority = f ? scores.scoreFor(f.facility_id) : null;
 
   if (!f) {
     return (
@@ -47,7 +48,6 @@ export default function FacilityDetailScreen() {
     );
   }
 
-  const risk = heatRisk(f);
   const working = acWorking(f);
 
   return (
@@ -79,7 +79,13 @@ export default function FacilityDetailScreen() {
               </Text>
             </View>
             <View className="items-center gap-0.5">
-              <RiskRing value={risk} color={riskColor(risk)} size={56} stroke={6} />
+              <RiskRing
+                value={hasScore(priority) ? priority.score : 0}
+                color={scoreColor(priority)}
+                label={scoreLabel(priority)}
+                size={56}
+                stroke={6}
+              />
               <Text className="text-[10px] text-muted">Heat risk</Text>
             </View>
           </View>
@@ -113,19 +119,24 @@ export default function FacilityDetailScreen() {
       </OpsCard>
 
       <OpsCard>
-        <Text className="text-[17px] font-bold text-foreground">Heat risk {risk} · {capitalize(riskLevel(risk))}</Text>
-        {riskParts(f).map((p) => (
-          <View key={p.label} className="flex-row items-center gap-2">
-            <Icon
-              sf={p.on ? 'exclamationmark.circle.fill' : 'checkmark.circle'}
-              ion={p.on ? 'alert-circle' : 'checkmark-circle-outline'}
-              size={15}
-              color={p.on ? Palette.warning : Palette.success}
-            />
-            <Text className={p.on ? 'flex-1 text-[13px] text-foreground' : 'flex-1 text-[13px] text-muted'}>{p.label}</Text>
-            <Text className="text-[12px] font-semibold text-muted">{p.on ? `+${p.points}` : '0'}</Text>
+        <View className="flex-row items-center justify-between gap-2">
+          <Text className="text-[17px] font-bold text-foreground">
+            {hasScore(priority) ? `Heat risk ${priority.score} · ${scoreLevel(priority)}` : 'Heat risk —'}
+          </Text>
+          {priority ? (
+            <Text className="text-[12px] font-semibold text-muted">
+              #{priority.rank} of {scores.total}
+            </Text>
+          ) : null}
+        </View>
+        {priority ? (
+          <View className="gap-3">
+            <Text className="text-[12px] text-muted">{priority.reason}</Text>
+            <FactorBreakdown item={priority} />
           </View>
-        ))}
+        ) : (
+          <Text className="text-[13px] text-muted">No active heat alert, so buildings aren’t scored right now.</Text>
+        )}
       </OpsCard>
 
       <OpsCard>

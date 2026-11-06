@@ -16,6 +16,7 @@ import { useFacilitiesSync } from '@/features/facilities/hooks/use-facilities-sy
 import { useFacilitiesStore } from '@/features/facilities/store/facilities-store';
 import { HeatAlertCard } from '@/features/heat-alert/components/heat-alert-card';
 import { sortFacilities } from '@/features/facilities/utils/facility-derive';
+import { useHeatScores } from '@/features/priorities/hooks/use-heat-scores';
 import { useTodayTasks } from '@/features/tasks/hooks/use-today-tasks';
 import { enterStaggered } from '@/lib/motion';
 
@@ -23,7 +24,8 @@ export default function HomeScreen() {
   useFacilitiesSync();
   const facilities = useFacilitiesStore((s) => s.facilities);
   const { tasks, allCheckedIn } = useTodayTasks();
-  const ranked = sortFacilities(facilities, 'risk');
+  const { scoreFor } = useHeatScores();
+  const ranked = sortFacilities(facilities, 'risk', (id) => scoreFor(id)?.rank ?? null);
 
   return (
     <ScrollView className="flex-1 bg-background" contentContainerClassName="px-4 pt-safe-offset-2 pb-safe-offset-22 gap-4">

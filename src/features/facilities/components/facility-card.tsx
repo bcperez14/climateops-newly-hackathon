@@ -10,18 +10,13 @@ import { Pressable } from '@/components/pressable';
 import { RiskRing } from '@/components/risk-ring';
 import { Palette } from '@/constants/theme';
 import type { Facility } from '@/features/facilities/types/facility';
-import {
-  acWorking,
-  capitalize,
-  facilityPhoto,
-  formatUpdated,
-  heatRisk,
-  isDemo,
-  riskColor,
-} from '@/features/facilities/utils/facility-derive';
+import { acWorking, capitalize, facilityPhoto, formatUpdated, isDemo } from '@/features/facilities/utils/facility-derive';
+import { useHeatScores } from '@/features/priorities/hooks/use-heat-scores';
+import { hasScore, scoreColor, scoreLabel } from '@/features/priorities/utils/score-display';
 
 export function FacilityCard({ facility }: { facility: Facility }) {
-  const risk = heatRisk(facility);
+  const priority = useHeatScores().scoreFor(facility.facility_id);
+  const risk = scoreLabel(priority);
   const working = acWorking(facility);
   const vulnerable = facility.serves_vulnerable === 'Y';
   return (
@@ -65,7 +60,7 @@ export function FacilityCard({ facility }: { facility: Facility }) {
             </Text>
           </View>
           <View className="items-center gap-0.5">
-            <RiskRing value={risk} color={riskColor(risk)} />
+            <RiskRing value={hasScore(priority) ? priority.score : 0} color={scoreColor(priority)} label={risk} />
             <Text className="text-[9px] text-muted">Heat risk</Text>
           </View>
           <View className="w-px self-stretch bg-border" />

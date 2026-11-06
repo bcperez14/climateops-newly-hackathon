@@ -28,8 +28,6 @@ export interface StatusUpdate {
   staff_on_shift: number;
 }
 
-export type RiskLevel = 'low' | 'moderate' | 'high' | 'very high';
-
 export type FacilityFilter = 'all' | 'ac-on' | 'ac-down' | 'real' | 'demo';
 
 export type FacilitySort = 'risk' | 'name' | 'occupancy';

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useFacilitiesStore } from '@/features/facilities/store/facilities-store';
 import type { FacilityFilter, FacilitySort } from '@/features/facilities/types/facility';
 import { acWorking, isDemo, matchesFilter, sortFacilities } from '@/features/facilities/utils/facility-derive';
+import { useHeatScores } from '@/features/priorities/hooks/use-heat-scores';
 
 const SORTS: FacilitySort[] = ['risk', 'name', 'occupancy'];
 export const SORT_LABELS: Record<FacilitySort, string> = { risk: 'Heat risk', name: 'Name', occupancy: 'Occupancy' };
@@ -12,6 +13,7 @@ export function useFacilitiesScreen() {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<FacilityFilter>('all');
   const [sort, setSort] = useState<FacilitySort>('risk');
+  const { scoreFor } = useHeatScores();
 
   const q = query.trim().toLowerCase();
   const visible = sortFacilities(
@@ -22,6 +24,7 @@ export function useFacilitiesScreen() {
           [f.name, f.address, f.neighborhood, f.facility_type, f.population_served].some((v) => v.toLowerCase().includes(q))),
     ),
     sort,
+    (id) => scoreFor(id)?.rank ?? null,
   );
 
   const counts = {
