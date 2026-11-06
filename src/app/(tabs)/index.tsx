@@ -14,6 +14,7 @@ import { SectionHeader } from '@/features/facilities/components/section-header';
 import { SyncState } from '@/features/facilities/components/sync-state';
 import { useFacilitiesSync } from '@/features/facilities/hooks/use-facilities-sync';
 import { useFacilitiesStore } from '@/features/facilities/store/facilities-store';
+import { HeatAlertCard } from '@/features/heat-alert/components/heat-alert-card';
 import { sortFacilities } from '@/features/facilities/utils/facility-derive';
 import { useTodayTasks } from '@/features/tasks/hooks/use-today-tasks';
 import { enterStaggered } from '@/lib/motion';
@@ -27,6 +28,8 @@ export default function HomeScreen() {
   return (
     <ScrollView className="flex-1 bg-background" contentContainerClassName="px-4 pt-safe-offset-2 pb-safe-offset-22 gap-4">
       <OpsHeader />
+
+      <HeatAlertCard />
 
       <View className="rounded-2xl bg-accent p-1">
         <Pressable onPress={() => router.navigate('/alerts')} accessibilityRole="button" className="flex-row items-center gap-3 px-3 py-2.5">
