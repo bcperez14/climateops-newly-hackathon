@@ -22,6 +22,7 @@ export function sampleHeatAlert(now = new Date()): HeatAlert {
     onset: atLocal(1, 11, now),
     ends: atLocal(2, 20, now),
     source: 'National Weather Service (sample)',
+    summary: 'Heat index up to 105°F',
   };
 }
 

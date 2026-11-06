@@ -1,19 +1,37 @@
+import { router } from 'expo-router';
 import { Text, View } from 'react-native';
 
 import { Icon } from '@/components/icon';
+import { Pressable } from '@/components/pressable';
 import { Palette } from '@/constants/theme';
-import { HEAT_DRILL } from '@/features/facilities/utils/heat-drill';
+import { useCurrentHeatAlert } from '@/features/heat-alert/hooks/use-current-heat-alert';
 
+/** Header badge that mirrors the Heat alert card: the sample, a live NWS alert, or none. */
 export function HeatAlertPill() {
+  const { alert, isSample } = useCurrentHeatAlert();
+  const title = alert ? (isSample ? `SAMPLE · ${alert.event}` : alert.event) : 'No heat alert';
+  const subtitle = alert ? (alert.summary ?? 'Live · NWS') : 'Live · NWS';
+
   return (
-    <View className="flex-row items-center gap-2 rounded-full bg-surface px-4 py-2">
-      <Icon sf="sun.max.fill" ion="sunny" size={18} color={Palette.warning} />
-      <View>
-        <Text className="text-[13px] font-semibold text-foreground">HEAT ALERT</Text>
-        <Text className="text-[10px] text-muted">
-          High {HEAT_DRILL.high}° · Feels like {HEAT_DRILL.feelsLike}°
+    <Pressable
+      onPress={() => router.navigate('/alerts')}
+      accessibilityRole="button"
+      accessibilityLabel={`${title}. ${subtitle}`}
+      className="flex-row items-center gap-1.5 rounded-full bg-surface px-2.5 py-2 max-w-48"
+    >
+      {alert ? (
+        <Icon sf="sun.max.fill" ion="sunny" size={18} color={Palette.warning} />
+      ) : (
+        <Icon sf="checkmark.circle" ion="checkmark-circle-outline" size={18} color={Palette.muted} />
+      )}
+      <View className="flex-shrink">
+        <Text className={alert ? 'text-[12px] font-semibold text-foreground' : 'text-[12px] font-semibold text-muted'} numberOfLines={1}>
+          {title}
+        </Text>
+        <Text className="text-[10px] text-muted" numberOfLines={1}>
+          {subtitle}
         </Text>
       </View>
-    </View>
+    </Pressable>
   );
 }

@@ -1,6 +1,7 @@
 import { useFacilitiesStore } from '@/features/facilities/store/facilities-store';
 import { acWorking, formatUpdated, updatedToday } from '@/features/facilities/utils/facility-derive';
-import { HEAT_DRILL } from '@/features/facilities/utils/heat-drill';
+import { useCurrentHeatAlert } from '@/features/heat-alert/hooks/use-current-heat-alert';
+import { formatAlertTime } from '@/features/heat-alert/utils/heat-alert-api';
 
 export interface RecentAlert {
   key: string;
@@ -11,9 +12,10 @@ export interface RecentAlert {
   facilityID: string | null;
 }
 
-/** Alerts derived from the buildings' live status, plus the drill advisory. */
+/** Alerts derived from the buildings' live status, plus the current heat alert. */
 export function useRecentAlerts(): RecentAlert[] {
   const facilities = useFacilitiesStore((s) => s.facilities);
+  const { alert: heat, isSample } = useCurrentHeatAlert();
   const down = facilities.filter((f) => !acWorking(f));
   const stale = facilities.filter((f) => acWorking(f) && !updatedToday(f));
 
@@ -34,15 +36,17 @@ export function useRecentAlerts(): RecentAlert[] {
       when: `Last update ${formatUpdated(f.status_updated_at)}`,
       facilityID: f.facility_id,
     })),
-    {
-      key: 'advisory',
-      kind: 'advisory',
-      title: 'Heat advisory drill issued',
-      body: `High ${HEAT_DRILL.high}°, feels like ${HEAT_DRILL.feelsLike}° until ${HEAT_DRILL.until}.`,
-      when: `Today, ${HEAT_DRILL.issuedAt}`,
-      facilityID: null,
-    },
   ];
+  if (heat) {
+    alerts.push({
+      key: `heat-${heat.id}`,
+      kind: 'advisory',
+      title: isSample ? `${heat.event} (sample)` : heat.event,
+      body: heat.headline,
+      when: `Starts ${formatAlertTime(heat.onset)}`,
+      facilityID: null,
+    });
+  }
   if (facilities.length > 0 && down.length === 0) {
     alerts.unshift({ key: 'clear', kind: 'all-clear', title: 'AC working everywhere', body: `All ${facilities.length} buildings report working AC.`, when: 'Now', facilityID: null });
   }
