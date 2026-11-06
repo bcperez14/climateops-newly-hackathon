@@ -8,6 +8,7 @@ import { OpsCard } from '@/components/ops-card';
 import { PenguinBanner } from '@/components/penguin-banner';
 import { Pill } from '@/components/pill';
 import { Pressable } from '@/components/pressable';
+import { StatusBarStrip } from '@/components/status-bar-strip';
 import { Palette } from '@/constants/theme';
 import { OpsHeader } from '@/features/facilities/components/ops-header';
 import { SectionHeader } from '@/features/facilities/components/section-header';
@@ -29,6 +30,7 @@ export default function AlertsScreen() {
   const { alert, isSample } = useCurrentHeatAlert();
 
   return (
+    <View className="flex-1 bg-background">
     <ScrollView className="flex-1 bg-background" contentContainerClassName="px-4 pt-safe-offset-2 pb-safe-offset-22 gap-4">
       <OpsHeader />
       <View className="gap-0.5">
@@ -125,5 +127,7 @@ export default function AlertsScreen() {
         })}
       </OpsCard>
     </ScrollView>
+    <StatusBarStrip />
+    </View>
   );
 }

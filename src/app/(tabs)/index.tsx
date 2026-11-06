@@ -6,6 +6,7 @@ import { Chevron } from '@/components/chevron';
 import { Icon } from '@/components/icon';
 import { PenguinBanner } from '@/components/penguin-banner';
 import { Pressable } from '@/components/pressable';
+import { StatusBarStrip } from '@/components/status-bar-strip';
 import { TaskRow } from '@/components/task-row';
 import { Palette } from '@/constants/theme';
 import { FacilityCard } from '@/features/facilities/components/facility-card';
@@ -28,6 +29,7 @@ export default function HomeScreen() {
   const ranked = sortFacilities(facilities, 'risk', (id) => scoreFor(id)?.rank ?? null);
 
   return (
+    <View className="flex-1 bg-background">
     <ScrollView className="flex-1 bg-background" contentContainerClassName="px-4 pt-safe-offset-2 pb-safe-offset-22 gap-4">
       <OpsHeader />
 
@@ -71,5 +73,7 @@ export default function HomeScreen() {
         </Animated.View>
       ))}
     </ScrollView>
+    <StatusBarStrip />
+    </View>
   );
 }

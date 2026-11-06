@@ -5,6 +5,7 @@ import Animated from 'react-native-reanimated';
 import { Icon } from '@/components/icon';
 import { OpsCard } from '@/components/ops-card';
 import { pressHaptic } from '@/components/pressable';
+import { StatusBarStrip } from '@/components/status-bar-strip';
 import { Palette } from '@/constants/theme';
 import { OpsHeader } from '@/features/facilities/components/ops-header';
 import { formatTime } from '@/features/facilities/utils/facility-derive';
@@ -17,6 +18,7 @@ export default function PrioritiesScreen() {
   const { result, loading, error, refresh, expanded, toggle } = p;
 
   return (
+    <View className="flex-1 bg-background">
     <ScrollView
       ref={p.scrollRef}
       onScroll={p.onScroll}
@@ -85,5 +87,7 @@ export default function PrioritiesScreen() {
         </View>
       ) : null}
     </ScrollView>
+    <StatusBarStrip />
+    </View>
   );
 }

@@ -9,6 +9,7 @@ import { OpsCard } from '@/components/ops-card';
 import { PenguinBanner } from '@/components/penguin-banner';
 import { Pill } from '@/components/pill';
 import { Pressable } from '@/components/pressable';
+import { StatusBarStrip } from '@/components/status-bar-strip';
 import { Palette } from '@/constants/theme';
 import { FacilityCard } from '@/features/facilities/components/facility-card';
 import { OpsHeader } from '@/features/facilities/components/ops-header';
@@ -31,6 +32,7 @@ export default function MapScreen() {
   const m = useMapScreen();
 
   return (
+    <View className="flex-1 bg-background">
     <ScrollView className="flex-1 bg-background" contentContainerClassName="px-4 pt-safe-offset-2 pb-safe-offset-22 gap-4">
       <OpsHeader />
       <PenguinBanner
@@ -126,5 +128,7 @@ export default function MapScreen() {
         </Animated.View>
       ))}
     </ScrollView>
+    <StatusBarStrip />
+    </View>
   );
 }

@@ -9,6 +9,7 @@ import { PenguinBanner } from '@/components/penguin-banner';
 import { Pressable } from '@/components/pressable';
 import { SearchField } from '@/components/search-field';
 import { StatCell } from '@/components/stat-cell';
+import { StatusBarStrip } from '@/components/status-bar-strip';
 import { Palette } from '@/constants/theme';
 import { FacilityCard } from '@/features/facilities/components/facility-card';
 import { HeatAlertPill } from '@/features/facilities/components/heat-alert-pill';
@@ -33,6 +34,7 @@ export default function FacilitiesScreen() {
   const { visible, counts, query, setQuery, filter, setFilter, sort, cycleSort } = useFacilitiesScreen();
 
   return (
+    <View className="flex-1 bg-background">
     <ScrollView
       className="flex-1 bg-background"
       contentContainerClassName="px-4 pt-safe-offset-2 pb-safe-offset-22 gap-4"
@@ -130,5 +132,7 @@ export default function FacilitiesScreen() {
         </Animated.View>
       ))}
     </ScrollView>
+    <StatusBarStrip />
+    </View>
   );
 }
