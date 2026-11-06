@@ -4,6 +4,8 @@ import { Presets } from 'react-native-pulsar';
 
 import { useFacilitiesStore } from '@/features/facilities/store/facilities-store';
 import { acWorking, dayKey, formatUpdated, updatedToday } from '@/features/facilities/utils/facility-derive';
+import { useCurrentHeatAlert } from '@/features/heat-alert/hooks/use-current-heat-alert';
+import { formatAlertTime } from '@/features/heat-alert/utils/heat-alert-api';
 import { useTasksStore } from '@/features/tasks/store/tasks-store';
 
 export interface TodayTask {
@@ -26,7 +28,8 @@ export function useTodayTasks() {
   const stalest = [...facilities].sort(
     (a, b) => new Date(a.status_updated_at).getTime() - new Date(b.status_updated_at).getTime(),
   )[0];
-  const forecastDone = (done[today] ?? []).includes('forecast');
+  const reviewed = (done[today] ?? []).includes('heat-alert');
+  const { alert: heat, isSample } = useCurrentHeatAlert();
   const celebrateNow = allCheckedIn && !celebrated.includes(today);
 
   useEffect(() => {
@@ -53,13 +56,14 @@ export function useTodayTasks() {
       onPress: () => router.push({ pathname: '/facility/[id]', params: { id: stalest.facility_id } }),
     });
   }
+  const alertLine = heat ? `${isSample ? 'Sample · ' : ''}${heat.event} · starts ${formatAlertTime(heat.onset)}` : 'No active heat alert';
   tasks.push({
-    id: 'forecast',
-    title: 'Review heat index forecast',
-    subtitle: forecastDone ? 'Reviewed today' : 'Due 3:00 PM',
-    done: forecastDone,
+    id: 'heat-alert',
+    title: 'Review the heat alert',
+    subtitle: reviewed ? `Reviewed today · ${alertLine}` : alertLine,
+    done: reviewed,
     onPress: () => router.navigate('/alerts'),
-    onToggle: () => toggle(today, 'forecast'),
+    onToggle: () => toggle(today, 'heat-alert'),
   });
 
   return { tasks, allCheckedIn };
