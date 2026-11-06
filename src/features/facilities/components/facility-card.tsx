@@ -35,7 +35,7 @@ export function FacilityCard({ facility }: { facility: Facility }) {
           <Image source={facilityPhoto(facility)} className="w-14 h-14 rounded-lg" contentFit="cover" />
           <View className="flex-1 gap-0.5">
             <View className="flex-row items-center gap-1.5">
-              <Text className="text-[15px] font-semibold text-foreground shrink" numberOfLines={1}>
+              <Text className="text-[15px] font-semibold text-foreground shrink" numberOfLines={2}>
                 {facility.name}
               </Text>
               <Pill label={isDemo(facility) ? 'Demo' : 'Real'} tone={isDemo(facility) ? 'demo' : 'accent'} size="sm" />

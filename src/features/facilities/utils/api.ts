@@ -12,9 +12,19 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return (await response.json()) as T;
 }
 
+/** Postgres sends "2026-11-06 13:00:00+00", which Hermes can't parse. Turn it into ISO 8601. */
+export function toISO(value: string): string {
+  const d = new Date(value.replace(' ', 'T').replace(/([+-]\d{2})$/, '$1:00'));
+  return Number.isNaN(d.getTime()) ? value : d.toISOString();
+}
+
+function normalize(f: Facility): Facility {
+  return { ...f, status_updated_at: toISO(f.status_updated_at) };
+}
+
 export async function fetchFacilities(): Promise<Facility[]> {
   const data = await request<{ facilities: Facility[] }>('/facilities');
-  return data.facilities;
+  return data.facilities.map(normalize);
 }
 
 export async function patchFacilityStatus(id: string, update: StatusUpdate): Promise<Facility> {
@@ -22,5 +32,5 @@ export async function patchFacilityStatus(id: string, update: StatusUpdate): Pro
     method: 'PATCH',
     body: JSON.stringify(update),
   });
-  return data.facility;
+  return normalize(data.facility);
 }

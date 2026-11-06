@@ -51,16 +51,17 @@ export default function FacilityDetailScreen() {
   const working = acWorking(f);
 
   return (
-    <KeyboardAwareScrollView
-      className="flex-1 bg-background"
-      contentContainerClassName="px-4 pt-safe-offset-2 pb-safe-offset-4 gap-4"
-      bottomOffset={24}
-      keyboardShouldPersistTaps="handled"
-    >
-      <View className="flex-row items-center gap-3">
+    <View className="flex-1 bg-background">
+      <View className="flex-row items-center gap-3 px-4 pt-safe-offset-2 pb-2">
         <BackButton />
         <Text className="text-[13px] text-muted">{f.facility_id}</Text>
       </View>
+      <KeyboardAwareScrollView
+        className="flex-1"
+        contentContainerClassName="px-4 pt-2 pb-safe-offset-4 gap-4"
+        bottomOffset={24}
+        keyboardShouldPersistTaps="handled"
+      >
 
       <OpsCard padded={false}>
         <View>
@@ -101,7 +102,7 @@ export default function FacilityDetailScreen() {
         <AcToggle working={d.working} onChange={d.setWorking} />
         <StepperField label="Occupancy today" value={d.occupancy} onChange={d.setOccupancy} step={5} />
         <StepperField label="Staff on shift" value={d.staff} onChange={d.setStaff} />
-        <SaveStatusButton onPress={d.save} saving={d.saving} saveCount={d.saveCount} enabled={d.dirty || d.saveCount === 0} />
+        <SaveStatusButton onPress={d.save} saving={d.saving} saveCount={d.saveCount} />
         {d.error ? <Text className="text-[13px] text-danger">{d.error}</Text> : null}
         {d.savedAt && !d.error ? (
           <Animated.View key={d.savedAt} entering={stamp} className="flex-row items-center justify-center gap-1.5 rounded-xl bg-success/10 py-2">
@@ -163,6 +164,7 @@ export default function FacilityDetailScreen() {
           <Text className="text-[12px] text-muted">Synthetic record. No source link.</Text>
         )}
       </OpsCard>
-    </KeyboardAwareScrollView>
+      </KeyboardAwareScrollView>
+    </View>
   );
 }

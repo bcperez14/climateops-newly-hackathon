@@ -1,3 +1,4 @@
+import type { FacilityFilter } from '@/features/facilities/types/facility';
 import { ScrollView, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
@@ -19,6 +20,14 @@ import { fadeIn, reflow } from '@/lib/motion';
 function Dot({ className }: { className: string }) {
   return <View className={`size-2.5 rounded-full ${className}`} />;
 }
+
+const LIST_TITLE: Record<FacilityFilter, string> = {
+  all: 'All Facilities',
+  'ac-on': 'AC working',
+  'ac-down': 'AC down',
+  real: 'Real facilities',
+  demo: 'Demo facilities',
+};
 
 export default function FacilitiesScreen() {
   const { visible, counts, query, setQuery, filter, setFilter, sort, cycleSort } = useFacilitiesScreen();
@@ -91,7 +100,7 @@ export default function FacilitiesScreen() {
       </OpsCard>
 
       <SectionHeader
-        title="All Facilities"
+        title={LIST_TITLE[filter]}
         trailing={
           <Pressable onPress={cycleSort} accessibilityRole="button" className="flex-row items-center gap-1.5 rounded-xl bg-frost px-3 h-9">
             <Icon sf="arrow.up.arrow.down" ion="swap-vertical" size={13} color={Palette.accent} />

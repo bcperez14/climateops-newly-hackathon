@@ -12,12 +12,12 @@ export function OpsHeader() {
   const working = facilities.filter(acWorking).length;
   return (
     <View className="flex-row items-center justify-between gap-3">
-      <View className="flex-row items-center gap-2 flex-1">
+      <View className="flex-row items-center gap-1.5 flex-1">
         <Icon sf="snowflake" ion="snow" size={32} color={Palette.accent} />
         <Text className="text-[34px] font-bold text-foreground" accessibilityLabel={`${working} buildings with AC working today`}>
           {working}
         </Text>
-        <Text className="text-[11px] font-medium text-foreground leading-tight" numberOfLines={2}>
+        <Text className="flex-shrink text-[9px] font-semibold text-foreground leading-tight" numberOfLines={2}>
           {'BUILDINGS WITH\nAC WORKING TODAY'}
         </Text>
       </View>
