@@ -78,7 +78,7 @@ export function HeatAlertCard() {
         <View className="flex-1">
           <Text className="text-[13px] font-semibold text-foreground">Use sample alert</Text>
           <Text className="text-[11px] text-muted" numberOfLines={1}>
-            {checkedAt ? `Checked ${formatTime(checkedAt)}` : 'Not checked yet'}
+            {isSample ? 'Off = live from NWS' : checkedAt ? `Last checked ${formatTime(checkedAt)}` : 'Not checked yet'}
           </Text>
         </View>
         <Button
