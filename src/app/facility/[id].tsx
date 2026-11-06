@@ -146,7 +146,7 @@ export default function FacilityDetailScreen() {
           <FieldRow label="AC working today" value={f.ac_working_today} />
           <FieldRow label="Occupancy today" value={`${f.occupancy_today}`} />
           <FieldRow label="Staff on shift" value={`${f.staff_on_shift}`} />
-          <FieldRow label="Status updated" value={f.status_updated_at} />
+          <FieldRow label="Status updated" value={`${formatUpdated(f.status_updated_at)} (${f.status_updated_at})`} />
           <FieldRow label="Status source" value={f.status_source} />
         </View>
         {f.source_url ? (

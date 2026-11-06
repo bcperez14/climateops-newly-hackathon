@@ -1,0 +1,1 @@
+- [ClimateOps scope](climateops-scope.md): single manager, no sign-in, backend facilities table, picked design
