@@ -6,7 +6,7 @@ import { fetchHeatAlerts } from './heat-alerts'
 
 export const prioritiesRoutes = new Hono<HonoEnv>()
 
-const SAMPLE_EVENT = 'Heat Advisory'
+export const SAMPLE_EVENT = 'Heat Advisory'
 const DAY_MS = 24 * 60 * 60 * 1000
 
 type FactorKey = 'heat' | 'vulnerable' | 'no_ac' | 'people' | 'staffing'
@@ -55,7 +55,7 @@ function parseTimestamp(value: string): number {
   return new Date(value.replace(' ', 'T').replace(/([+-]\d{2})$/, '$1:00')).getTime()
 }
 
-function scoreFacility(f: FacilityRow, event: string, now: number) {
+export function scoreFacility(f: FacilityRow, event: string, now: number) {
   const population = f.population_served.trim().toLowerCase()
   const ratio = ratioOf(f)
   const scores: Record<FactorKey, number> = {
@@ -116,7 +116,7 @@ function scoreFacility(f: FacilityRow, event: string, now: number) {
 
 type Scored = ReturnType<typeof scoreFacility>
 
-function compare(a: Scored, b: Scored): number {
+export function compare(a: Scored, b: Scored): number {
   if (a.no_one_on_site !== b.no_one_on_site) return a.no_one_on_site ? 1 : -1
   if (b.score !== a.score) return b.score - a.score
   // Ties: real buildings before demo ones, then the higher people-per-staff ratio.

@@ -5,6 +5,7 @@ export interface Bindings {
   NEWLY_AI_TOKEN?: string
   NEWLY_EMAIL_URL?: string
   NEWLY_EMAIL_TOKEN?: string
+  NVIDIA_API_KEY?: string
   NEWLY_ENV: string
   NEWLY_PROJECT_ID: string
   LOG_LEVEL: string

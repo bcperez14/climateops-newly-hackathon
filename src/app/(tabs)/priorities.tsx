@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { Button, Spinner } from 'heroui-native';
 import { ScrollView, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -47,6 +48,19 @@ export default function PrioritiesScreen() {
           {loading ? <Spinner size="sm" /> : <Button.Label>Refresh</Button.Label>}
         </Button>
       </View>
+
+      {result?.active ? (
+        <Button
+          variant="primary"
+          onPress={() => {
+            pressHaptic();
+            router.push('/readiness-brief');
+          }}
+        >
+          <Icon sf="sparkles" ion="sparkles" size={16} color={Palette.white} />
+          <Button.Label>Generate readiness brief</Button.Label>
+        </Button>
+      ) : null}
 
       {error ? (
         <View className="flex-row items-center gap-2 rounded-xl bg-warning/15 px-3 py-2">
