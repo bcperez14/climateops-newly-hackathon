@@ -1,53 +1,48 @@
-# Design spec (locked)
+# ClimateOps — design plan
 
-> This file is the app's locked visual identity. The infer/plan step writes it
-> before the build; the build reads it and may not contradict it; the refine path
-> updates it. Screens are built from the **tokens** (`src/global.css`) and the
-> **HeroUI Native** component library — never improvised per screen.
+**Subject** heat readiness for buildings in Mott Haven & Melrose. **Who** one facility manager.
+**Core action** check in a building's status today (AC, occupancy, staff). **Moment of use**
+mid-morning on a hot day, walking between buildings, phone in one hand, glancing in bright light.
 
-## Identity
+## Directions
+1. Sky-ice civic dashboard — pale ice-blue page, cobalt accent, white cards, penguin mascot. ✔ (user's pick)
+2. Heat-map dark ops console — near-black, ember reds, mono numerals. Lost: user chose 1.
+3. Paper field-clipboard — off-white, pencil grey, stamp red. Lost: user chose 1.
 
-- **Vibe:** _(e.g. calm, premium, playful, editorial)_ — clean & modern (default)
-- **Mode:** light + dark (system)
-- **Accent:** Newly pink (the scaffold default) — `--accent` in `src/global.css`
-- **Shape:** soft, `--radius: 0.75rem` (cozy)
-- **Type:** system font (SF Pro on iOS, Roboto on Android); no custom display font
+## Palette (tokens in src/global.css)
+- Ice `#E5F1FD` → background
+- Snow `#FFFFFF` / `#F9FAFC` → surface
+- Cobalt `#0B6DC4` → accent
+- Harbor navy `#0E2A47` → foreground
+- Slate `#6B7C93` → muted
+- Signal green `#1A9E55` → success; Alarm red `#E0443A` → danger; Heat orange `#F28A1E` → warning
+- Frost `#D6E8FA` → accent-soft (chips, pills)
+Light only: the picture is light, so dark variant carries the same values.
 
-## Dials
+## Type
+SF Pro. Titles 24 bold navy, section heads 18 semibold, card titles 15 semibold, secondary 13,
+meta 11. Big numerals bold (header count 40). Small caps-style uppercase captions in navy.
 
-See `design/dials.json`. These three dials set the overall feel:
+## Imagery
+Penguin mascot in a cobalt hard hat cut from the user's designs. Building photos: realistic
+daylight street-level photo of a Bronx brick building of that type, clear blue sky, eye level.
 
-- **variance** — `low | medium | high`: how much screens may differ from one
-  another. `low` = strong consistency (every screen shares the same rhythm and
-  components); `high` = each screen can have a distinct hero treatment.
-- **motion** — `calm | standard | lively`: animation intensity. `calm` =
-  minimal, quick fades; `lively` = springy transitions, playful micro-interactions.
-- **density** — `compact | cozy | spacious`: spacing + radius rhythm. Drives the
-  base `--radius` and the default padding/gap scale used across screens.
+## Shell
+```
+┌ header: ❄ 6 BUILDINGS…   (HEAT ALERT pill) ┐
+│ scrolling content under the glass tab bar  │
+└ [Home] [Facilities] [Map] [Alerts]          ┘
+```
+Detail pushes over the tabs with its own back chevron.
 
-Defaults: variance `low`, motion `standard`, density `cozy`.
+## Screens — see .newly/brief.md and design/*.jpg (they are the spec).
+Home drawn two ways: (a) stat grid first, (b) tasks card first, then the live list — kept (b), as picked.
 
-## Screens
+## Signature moment
+**Status stamp**: saving a building's status spins the snowflake in the save button, the AC pill
+cross-fades to its new state, the heat-risk ring re-sweeps, a success haptic fires and an
+"Updated 9:41 AM" stamp drops in. Celebration: when the last building is checked in today, the
+home task ticks and the penguin banner turns to "Every building checked in today" once.
 
-> The infer/plan step lists the screens to build here (one bullet each, with the
-> key sections per screen). The build implements exactly these.
->
-> The scaffold boots into `src/app/index.tsx`, the Newly welcome screen (tap the
-> icon, it rains icons). It is the brand placeholder the build REPLACES, never a
-> pattern to extend. The welcome screen's modules are the vendored npm package
-> `@newly/welcome` (`node_modules/@newly/welcome`); the build must NOT edit or
-> delete that package — it replaces the screen by rewriting `src/app/index.tsx`
-> and dropping the `@newly/welcome` import. `explore.tsx` stays as the reference
-> screen for Section / Card / ListRow / Segmented / confirmDelete. Replace this
-> list with the app's real screens.
-
-- Welcome (placeholder — replaced by the build)
-- Explore (reference screen; not in the tab bar until the app has tabs)
-
-## Anti-slop reminders
-
-- Tokens only — no raw hex, no magic spacing numbers in components.
-- HeroUI Native components + Uniwind `className`; StyleSheet only for native-only
-  surfaces (NativeTabs, `@expo/ui`, glass).
-- Native feel: system font, 44pt touch targets, SF Symbols (not emoji) for icons,
-  haptics on key actions, respect safe areas.
+## Unmistakable
+A heat app that feels like ice: cobalt snowflakes and a hard-hat penguin over real Bronx buildings.

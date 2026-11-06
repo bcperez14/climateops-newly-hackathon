@@ -9,15 +9,15 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
+    text: '#0E2A47',
+    background: '#E5F1FD',
     backgroundElement: '#F0F0F3',
     backgroundSelected: '#E0E1E6',
     textSecondary: '#60646C',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
+    text: '#0E2A47',
+    background: '#E5F1FD',
     backgroundElement: '#212225',
     backgroundSelected: '#2E3135',
     textSecondary: '#B0B4BA',
@@ -63,3 +63,23 @@ export const Spacing = {
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
+
+/** ClimateOps palette for native props (SVG, symbols, tab bar) that cannot take a className.
+ *  Mirrors the tokens in src/global.css. */
+export const Palette = {
+  accent: '#0B6DC4',
+  navy: '#0E2A47',
+  muted: '#6B7C93',
+  success: '#1A9E55',
+  danger: '#E0443A',
+  warning: '#F28A1E',
+  heat: '#F7C948',
+  frost: '#D6E8FA',
+  ice: '#E5F1FD',
+  white: '#FFFFFF',
+  border: '#D3E3F5',
+  water: '#B9D8F3',
+  land: '#F6F9FD',
+  park: '#D3ECD9',
+  street: '#E3ECF6',
+} as const;

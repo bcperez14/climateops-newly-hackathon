@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS "api"."facilities" (
+	"facility_id" text PRIMARY KEY NOT NULL,
+	"name" text NOT NULL,
+	"address" text NOT NULL,
+	"neighborhood" text NOT NULL,
+	"latitude" double precision NOT NULL,
+	"longitude" double precision NOT NULL,
+	"record_type" text NOT NULL,
+	"source_url" text,
+	"retrieved_at" text,
+	"verified_by" text NOT NULL,
+	"facility_type" text NOT NULL,
+	"population_served" text NOT NULL,
+	"serves_vulnerable" text NOT NULL,
+	"has_ac_profile" text NOT NULL,
+	"ac_working_today" text NOT NULL,
+	"occupancy_today" integer NOT NULL,
+	"staff_on_shift" integer NOT NULL,
+	"status_updated_at" timestamp with time zone NOT NULL,
+	"status_source" text NOT NULL
+);

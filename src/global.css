@@ -19,29 +19,68 @@
  * design/DESIGN.md for the identity this encodes.
  * ════════════════════════════════════════════════════════════════════════════ */
 
-/* @newly:tokens:start — the lock_design step and the refine path rewrite EVERYTHING
- * between these markers. Hand-edits here are allowed but will be replaced on refine. */
-
-/* Brand accent (primary action color), per color scheme. OKLCH like HeroUI.
- * The scaffold default is Newly pink (the app icon's magenta) so the Welcome
- * screen is on-brand out of the box; lock_design replaces it with the app's own. */
+/* @newly:tokens:start — ClimateOps: ice page, cobalt accent, harbor-navy ink.
+ * Light only (the picked design is light), so dark carries the same values. */
 @layer theme {
   :root {
     @variant light {
-      --accent: oklch(0.66 0.26 325);
-      --accent-foreground: oklch(0.99 0 0);
+      --background: #E5F1FD;
+      --foreground: #0E2A47;
+      --surface: #FFFFFF;
+      --surface-foreground: #0E2A47;
+      --surface-secondary: #F3F8FE;
+      --surface-tertiary: #EAF2FC;
+      --muted: #6B7C93;
+      --accent: #0B6DC4;
+      --accent-foreground: #FFFFFF;
+      --success: #1A9E55;
+      --success-foreground: #FFFFFF;
+      --danger: #E0443A;
+      --danger-foreground: #FFFFFF;
+      --warning: #F28A1E;
+      --warning-foreground: #FFFFFF;
+      --border: #D3E3F5;
+      --separator: #E3EDF8;
+      --field-background: #FFFFFF;
+      --field-foreground: #0E2A47;
+      --field-placeholder: #8C9BB0;
+      --field-border: #D3E3F5;
     }
     @variant dark {
-      --accent: oklch(0.72 0.22 325);
-      --accent-foreground: oklch(0.16 0 0);
+      --background: #E5F1FD;
+      --foreground: #0E2A47;
+      --surface: #FFFFFF;
+      --surface-foreground: #0E2A47;
+      --surface-secondary: #F3F8FE;
+      --surface-tertiary: #EAF2FC;
+      --muted: #6B7C93;
+      --accent: #0B6DC4;
+      --accent-foreground: #FFFFFF;
+      --success: #1A9E55;
+      --success-foreground: #FFFFFF;
+      --danger: #E0443A;
+      --danger-foreground: #FFFFFF;
+      --warning: #F28A1E;
+      --warning-foreground: #FFFFFF;
+      --border: #D3E3F5;
+      --separator: #E3EDF8;
+      --field-background: #FFFFFF;
+      --field-foreground: #0E2A47;
+      --field-placeholder: #8C9BB0;
+      --field-border: #D3E3F5;
     }
   }
 }
 
-/* Base corner radius — the DENSITY dial's lever. Every rounded-* utility derives
- * from this (HeroUI: --radius-2xl = --radius * 2, etc.). Larger = softer/cozier. */
 @theme {
   --radius: 0.75rem;
+  --color-frost: #D6E8FA;
+  --color-ice: #E5F1FD;
+  --color-navy: #0E2A47;
+  --color-advisory: #FBEFEF;
+  --color-heat: #F7C948;
+  --color-banner: #DCEBFB;
+  --color-demo: #7B4FD6;
 }
 /* @newly:tokens:end */
 
