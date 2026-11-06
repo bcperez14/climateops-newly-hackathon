@@ -23,23 +23,29 @@ interface NwsFeature {
   }
 }
 
-heatAlertsRoutes.get('/heat-alerts', async (c) => {
-  let response: Response
-  try {
-    response = await fetch(NWS_URL, {
-      headers: {
-        'User-Agent': 'ClimateOps demo app (climateops-demo@newly.app)',
-        Accept: 'application/geo+json',
-      },
-      signal: AbortSignal.timeout(10_000),
-    })
-  } catch {
-    return c.json({ error: 'weather_service_unreachable' }, 502)
-  }
-  if (!response.ok) return c.json({ error: 'weather_service_error', status: response.status }, 502)
+export interface HeatAlert {
+  id: string
+  event: string
+  headline: string
+  area: string
+  onset: string | null
+  ends: string | null
+  severity: string
+  source: string
+}
 
+/** Active NWS alerts for the point, keeping only heat events. Throws when NWS can't be reached. */
+export async function fetchHeatAlerts(): Promise<HeatAlert[]> {
+  const response = await fetch(NWS_URL, {
+    headers: {
+      'User-Agent': 'ClimateOps demo app (climateops-demo@newly.app)',
+      Accept: 'application/geo+json',
+    },
+    signal: AbortSignal.timeout(10_000),
+  })
+  if (!response.ok) throw new Error(`weather_service_error_${response.status}`)
   const data = (await response.json()) as { features?: NwsFeature[] }
-  const alerts = (data.features ?? [])
+  return (data.features ?? [])
     .map((f) => f.properties ?? {})
     .filter((p) => typeof p.event === 'string' && p.event.includes('Heat'))
     .map((p) => ({
@@ -52,6 +58,13 @@ heatAlertsRoutes.get('/heat-alerts', async (c) => {
       severity: p.severity ?? '',
       source: p.senderName ? `National Weather Service · ${p.senderName.replace(/^NWS\s*/, '')}` : 'National Weather Service',
     }))
+}
 
-  return c.json({ alerts, checked_at: new Date().toISOString(), point: POINT })
+heatAlertsRoutes.get('/heat-alerts', async (c) => {
+  try {
+    const alerts = await fetchHeatAlerts()
+    return c.json({ alerts, checked_at: new Date().toISOString(), point: POINT })
+  } catch {
+    return c.json({ error: 'weather_service_unreachable' }, 502)
+  }
 })

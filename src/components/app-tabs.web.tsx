@@ -23,6 +23,9 @@ export default function AppTabs() {
           <TabTrigger name="map" href="/map" asChild>
             <TabButton>Map</TabButton>
           </TabTrigger>
+          <TabTrigger name="priorities" href="/priorities" asChild>
+            <TabButton>Priorities</TabButton>
+          </TabTrigger>
           <TabTrigger name="alerts" href="/alerts" asChild>
             <TabButton>Alerts</TabButton>
           </TabTrigger>

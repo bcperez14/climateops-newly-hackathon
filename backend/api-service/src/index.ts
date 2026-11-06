@@ -12,6 +12,7 @@ import { healthRoutes } from './routes/health'
 import { meRoutes } from './routes/me'
 import { facilitiesRoutes } from './routes/facilities'
 import { heatAlertsRoutes } from './routes/heat-alerts'
+import { prioritiesRoutes } from './routes/priorities'
 import { internalCronManifestRoutes } from './routes/internal/cron-manifest'
 import { internalCronDispatchRoutes } from './routes/internal/cron-dispatch'
 import { taskDispatchRoutes } from './routes/internal/task-dispatch'
@@ -25,6 +26,7 @@ app.route('/', healthRoutes)
 app.route('/', meRoutes)
 app.route('/', facilitiesRoutes)
 app.route('/', heatAlertsRoutes)
+app.route('/', prioritiesRoutes)
 app.route('/', internalCronManifestRoutes)
 app.route('/', internalCronDispatchRoutes)
 app.route('/', taskDispatchRoutes)

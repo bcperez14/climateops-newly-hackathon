@@ -19,6 +19,10 @@ export default function AppTabs() {
         <NativeTabs.Trigger.Label>Map</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="map" md="map" />
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="priorities" disableAutomaticContentInsets>
+        <NativeTabs.Trigger.Label>Priorities</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="list.number" md="format_list_numbered" />
+      </NativeTabs.Trigger>
       <NativeTabs.Trigger name="alerts" disableAutomaticContentInsets>
         <NativeTabs.Trigger.Label>Alerts</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="bell" md="notifications" />
