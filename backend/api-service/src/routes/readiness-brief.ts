@@ -8,7 +8,7 @@ import { compare, heatScore, scoreFacility } from './priorities'
 export const readinessBriefRoutes = new Hono<HonoEnv>()
 
 const NVIDIA_URL = 'https://integrate.api.nvidia.com/v1/chat/completions'
-const MODEL = 'meta/llama-3.2-90b-vision-instruct'
+const MODEL = 'mistralai/mistral-large-4-1t-a52b'
 
 const SYSTEM_PROMPT =
   "You write heat readiness briefs for a facility manager in the South Bronx. Use ONLY the alert and facility data provided. Do not invent facts. Write: 1) a two-sentence summary of the alert and when it starts; 2) the top 3 facilities in ranked order, each with why it ranks there and 2–3 concrete prep actions with a suggested deadline before the heat starts; 3) a 'Check first' list of any facility with unconfirmed or simulated status. After every fact, cite its source in brackets, e.g. [NWS alert] or [CO-FAC-004]. Keep it under 250 words."
@@ -28,7 +28,7 @@ interface BriefRequest {
 }
 
 interface ChatCompletion {
-  choices?: { message?: { content?: string } }[]
+  choices?: { message?: { content?: string | null; reasoning_content?: string | null } }[]
 }
 
 function fail(c: { json: (body: unknown, status: 400 | 502 | 503) => Response }, status: 400 | 502 | 503, error: string, message: string) {
@@ -121,10 +121,11 @@ readinessBriefRoutes.post('/readiness-brief', async (c) => {
           { role: 'user', content: userContent },
         ],
         temperature: 0.2,
-        max_tokens: 700,
+        max_tokens: 4000,
+        reasoning_effort: 'low',
         stream: false,
       }),
-      signal: AbortSignal.timeout(60_000),
+      signal: AbortSignal.timeout(120_000),
     })
   } catch (err) {
     logEvent({ level: 'error', msg: 'readiness_brief.request_failed', meta: { error: String(err) } })
@@ -144,8 +145,12 @@ readinessBriefRoutes.post('/readiness-brief', async (c) => {
   }
 
   const data = (await response.json().catch(() => ({}))) as ChatCompletion
-  const brief = data.choices?.[0]?.message?.content?.trim()
-  if (!brief) return fail(c, 502, 'ai_empty', 'The AI service returned an empty brief. Try again.')
+  const message = data.choices?.[0]?.message
+  const brief = (message?.content ?? '').replace(/<think>[\s\S]*?<\/think>/g, '').trim()
+  if (!brief) {
+    logEvent({ level: 'error', msg: 'readiness_brief.empty', meta: { finish: (data.choices?.[0] as { finish_reason?: string } | undefined)?.finish_reason } })
+    return fail(c, 502, 'ai_empty', 'The AI service returned an empty brief. Try again.')
+  }
 
   return c.json({ brief, generated_at, model: MODEL, event: alert.event, sample: Boolean(body.sample) })
 })

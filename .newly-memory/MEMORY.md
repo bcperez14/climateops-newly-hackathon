@@ -1,2 +1,2 @@
 - [ClimateOps scope](climateops-scope.md): single manager, no sign-in, backend facilities table, picked design
-- [Readiness brief model](readiness-brief-model.md): NVIDIA API, meta/llama-3.2-90b-vision-instruct, NVIDIA_API_KEY
+- [Readiness brief model](readiness-brief-model.md): NVIDIA API, mistralai/mistral-large-4-1t-a52b, NVIDIA_API_KEY

@@ -35,7 +35,7 @@ export default function ReadinessBriefScreen() {
               <Spinner />
               <Text className="text-[15px] font-semibold text-foreground">Drafting the brief…</Text>
               <Text className="text-center text-[12px] text-muted">
-                Sending the heat alert and today’s ranked buildings to the AI. This can take up to a minute.
+                Sending the heat alert and today’s ranked buildings to the AI. This usually takes a minute or two.
               </Text>
             </View>
           </OpsCard>
